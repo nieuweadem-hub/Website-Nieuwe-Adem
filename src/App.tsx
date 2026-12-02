@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Menu, X, Wind, Heart, Brain, ChevronDown, User, Users, MapPin, Clock, MessageCircle, Info, CheckCircle2, XCircle, Instagram, ChevronLeft, ChevronRight, Quote, Phone, Mail, AtSign } from 'lucide-react';
-import { db, auth, signInAnonymous, handleFirestoreError, OperationType } from './firebase';
+import { Menu, X, Wind, ChevronDown, User, Users, MapPin, Clock, MessageCircle, Info, CheckCircle2, XCircle, Instagram, ChevronLeft, ChevronRight, Phone, Mail } from 'lucide-react';
+import { db, signInAnonymous } from './firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import emailjs from '@emailjs/browser';
 
@@ -13,7 +13,7 @@ const Navbar = () => {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
+      setIsScrolled(window.scrollY > 40);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
@@ -21,7 +21,7 @@ const Navbar = () => {
 
   const navLinks = [
     { name: 'Herken jij jezelf?', href: '#reality-journey' },
-    { name: 'Wat brengt het jou?', href: '#resultaten' },
+    { name: 'Werkwijze', href: '#werkwijze' },
     { name: 'Aanbod', href: '#methode' },
     { name: 'Over Martin', href: '#over' },
     { name: 'FAQ', href: '#faq' },
@@ -30,93 +30,102 @@ const Navbar = () => {
   return (
     <header className="fixed w-full z-50 top-0">
       <nav
-        className={`w-full transition-all duration-500 ${
-          isScrolled ? 'bg-white/80 backdrop-blur-md shadow-sm py-4' : 'bg-transparent py-8'
+        className={`w-full transition-all duration-300 ${
+          isScrolled ? 'bg-white/90 backdrop-blur-md shadow-sm py-3 border-b border-powder-blue/25' : 'bg-bg-base/80 backdrop-blur-sm py-4 md:py-5'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
-        <a 
-          href="#" 
-          className="flex items-center gap-3"
-          onClick={(e) => {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-          }}
-        >
-          <img 
-            src="https://i.ibb.co/LdxFtVKT/logo.png" 
-            alt="Nieuwe Adem Logo" 
-            className="h-12 md:h-16 w-auto object-contain"
-            referrerPolicy="no-referrer"
-          />
-          <span className="text-xl md:text-2xl font-bold tracking-wide text-text-dark">Nieuwe Adem</span>
-        </a>
-
-        {/* Desktop Nav */}
-        <div className="hidden md:flex items-center space-x-10">
-          {navLinks.map((link) => (
-            <a
-              key={link.name}
-              href={link.href}
-              className={`text-sm font-medium tracking-wide transition-colors text-text-dark/80 hover:text-powder-blue`}
-            >
-              {link.name}
-            </a>
-          ))}
-          <a
-            href="#contact-form"
+        <div className="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center gap-8">
+          {/* Zone 1: Brand wordmark */}
+          <a 
+            href="#" 
+            className="flex items-center gap-3 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-blue rounded-lg"
             onClick={(e) => {
               e.preventDefault();
-              document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth' });
+              window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="px-8 py-3 bg-leaf-green text-white text-sm font-medium rounded-full hover:bg-leaf-green/90 transition-all duration-300 shadow-sm"
           >
-            Contact
+            <img 
+              src="https://i.ibb.co/LdxFtVKT/logo.png" 
+              alt="Nieuwe Adem Logo" 
+              className="h-10 md:h-12 w-auto object-contain"
+              referrerPolicy="no-referrer"
+            />
+            <span className="font-display text-xl md:text-2xl font-semibold tracking-tight text-slate-blue whitespace-nowrap shrink-0">
+              Nieuwe Adem
+            </span>
           </a>
-        </div>
 
-        {/* Mobile Toggle */}
-        <button
-          className="md:hidden text-powder-blue"
-          onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-        >
-          {isMobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
-        </button>
-      </div>
-
-      {/* Mobile Nav */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            className="absolute top-full left-0 w-full bg-bg-base shadow-lg py-8 px-6 flex flex-col space-y-6 md:hidden border-t border-soft-lavender/30"
-          >
+          {/* Zone 2: 5 concise single-line text links */}
+          <div className="hidden lg:flex items-center gap-7">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="text-lg font-medium text-text-dark/80 hover:text-powder-blue tracking-wide"
+                className="text-sm font-medium tracking-wide text-text-dark/80 hover:text-slate-blue hover:underline underline-offset-4 decoration-slate-blue/40 transition-colors duration-200 whitespace-nowrap shrink-0"
               >
                 {link.name}
               </a>
             ))}
+          </div>
+
+          {/* Zone 3: Primary CTA + Mobile Toggle */}
+          <div className="flex items-center gap-4 shrink-0">
             <a
               href="#contact-form"
               onClick={(e) => {
                 e.preventDefault();
-                setIsMobileMenuOpen(false);
                 document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="px-8 py-4 bg-leaf-green text-white text-center font-medium rounded-full mt-4 shadow-sm hover:bg-leaf-green/90 transition-colors"
+              className="hidden lg:inline-flex items-center justify-center px-6 py-2.5 bg-leaf-green-dark text-white text-sm font-medium rounded-full hover:bg-forest-green transition-colors duration-200 shadow-sm whitespace-nowrap shrink-0"
             >
               Contact
             </a>
-          </motion.div>
-        )}
-      </AnimatePresence>
+
+            <button
+              className="lg:hidden p-2 -mr-2 text-slate-blue hover:text-text-dark transition-colors rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-blue"
+              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              aria-label={isMobileMenuOpen ? 'Sluit menu' : 'Open menu'}
+              aria-expanded={isMobileMenuOpen}
+            >
+              {isMobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Nav */}
+        <AnimatePresence>
+          {isMobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.2 }}
+              className="absolute top-full left-0 w-full bg-white shadow-lg py-6 px-6 flex flex-col space-y-4 lg:hidden border-t border-powder-blue/25"
+            >
+              {navLinks.map((link) => (
+                <a
+                  key={link.name}
+                  href={link.href}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="text-base font-medium text-text-dark/90 hover:text-slate-blue py-1.5 transition-colors"
+                >
+                  {link.name}
+                </a>
+              ))}
+              <a
+                href="#contact-form"
+                onClick={(e) => {
+                  e.preventDefault();
+                  setIsMobileMenuOpen(false);
+                  document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="px-6 py-3 bg-leaf-green-dark text-white text-center font-medium rounded-full mt-2 shadow-sm hover:bg-forest-green transition-colors whitespace-nowrap"
+              >
+                Contact
+              </a>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </nav>
     </header>
   );
@@ -215,50 +224,100 @@ const Hero = () => {
     "https://i.ibb.co/PGSXTrB1/IMG-20260515-145916aang.jpg"
   ];
 
+  const trustSignals = [
+    {
+      title: "Ruach Ademcentrum",
+      subtitle: "Gecertificeerd Ademcoach"
+    },
+    {
+      title: "5.0 ★ Google Reviews",
+      subtitle: "Ervaringen uit de praktijk"
+    },
+    {
+      title: "Bergen op Zoom",
+      subtitle: "Veilige, rustige praktijkruimte"
+    },
+    {
+      title: "Zorgachtergrond",
+      subtitle: "Persoonlijk Begeleider"
+    }
+  ];
+
   return (
-    <section className="relative min-h-screen flex items-center pt-32 pb-20 overflow-hidden bg-bg-base">
+    <section id="hero" className="relative pt-28 pb-16 md:pt-36 md:pb-20 overflow-hidden bg-bg-base">
       {/* Soft decorative background elements */}
-      <div className="absolute top-[-10%] right-[-5%] w-[50vw] h-[50vw] rounded-full bg-soft-lavender/40 blur-[120px] pointer-events-none"></div>
-      <div className="absolute bottom-[-10%] left-[-5%] w-[40vw] h-[40vw] rounded-full bg-powder-blue/20 blur-[120px] pointer-events-none"></div>
+      <div className="absolute top-[-10%] right-[-5%] w-[50vw] h-[50vw] rounded-full bg-soft-lavender/45 blur-[120px] pointer-events-none"></div>
+      <div className="absolute bottom-[-10%] left-[-5%] w-[40vw] h-[40vw] rounded-full bg-powder-blue/25 blur-[120px] pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10 w-full">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          className="w-full text-center mb-12 md:mb-16"
-        >
-          <div className="inline-flex items-center justify-center px-8 py-4 rounded-full bg-white/60 border border-powder-blue/40 shadow-lg shadow-powder-blue/10 backdrop-blur-md">
-            <span className="text-powder-blue font-bold tracking-widest uppercase text-xl md:text-3xl drop-shadow-sm">
-              Adem als startpunt voor verandering
-            </span>
-          </div>
-        </motion.div>
-
-        <div className="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-            className="max-w-xl flex flex-col justify-center"
+            transition={{ duration: 0.6, ease: "easeOut" }}
+            className="lg:col-span-6 flex flex-col justify-center"
           >
-            <h1 className="text-lg md:text-2xl font-medium text-powder-blue leading-[1.2] mb-6 tracking-tight drop-shadow-sm">
+            <p className="text-xs md:text-sm font-semibold tracking-widest uppercase text-slate-blue mb-4">
+              Adem als startpunt voor verandering
+            </p>
+            <h1 className="font-display text-[clamp(2.25rem,4vw,3.5rem)] font-semibold text-slate-blue leading-[1.15] tracking-tight mb-6 text-balance">
               Van overleven naar voluit leven.
             </h1>
-            <p className="text-lg md:text-xl text-text-dark/80 mb-10 leading-relaxed font-light max-w-lg">
+            <p className="text-base md:text-lg text-text-dark/85 mb-8 leading-relaxed max-w-xl">
               In een wereld die nooit uitstaat, is je ademhaling de directe weg terug naar jezelf. Het is de snelste manier om je zenuwstelsel te kalmeren: door je adempatroon te optimaliseren, geef je je lichaam het signaal dat het veilig is. Wetenschappelijk onderbouwd, fysiek voelbaar. Spanning maakt plaats voor ruimte, en energie gaat weer stromen.
             </p>
+            <div className="flex flex-wrap items-center gap-4">
+              <a
+                href="#contact-form"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="inline-flex items-center justify-center px-7 py-3.5 bg-leaf-green-dark text-white text-base font-medium rounded-full hover:bg-forest-green transition-colors duration-200 shadow-sm whitespace-nowrap shrink-0"
+              >
+                Plan een kennismaking
+              </a>
+              <a
+                href="#methode"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById('methode')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="inline-flex items-center justify-center px-7 py-3.5 bg-white text-slate-blue border border-powder-blue/70 text-base font-medium rounded-full hover:border-slate-blue hover:bg-white/80 transition-colors duration-200 whitespace-nowrap shrink-0"
+              >
+                Bekijk aanbod
+              </a>
+            </div>
           </motion.div>
 
+          <motion.div
+            initial={{ opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, ease: "easeOut", delay: 0.1 }}
+            className="lg:col-span-6 relative min-h-[340px] md:min-h-[440px] lg:min-h-[480px] w-full"
+          >
+            <ImageSlideshow images={heroImages} />
+          </motion.div>
+        </div>
+
+        {/* Full-Width Trust & Credentials Strip */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
-          className="relative mt-4 md:mt-0 h-[400px] md:h-[480px] w-full md:w-[90%] lg:w-[85%] mx-auto md:ml-auto"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
+          className="mt-14 md:mt-16 pt-8 border-t border-powder-blue/40 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x lg:divide-powder-blue/35"
         >
-          <ImageSlideshow images={heroImages} />
+          {trustSignals.map((signal, idx) => (
+            <div key={idx} className="lg:px-6 first:lg:pl-0 last:lg:pr-0">
+              <p className="font-display text-base md:text-lg font-semibold text-slate-blue">
+                {signal.title}
+              </p>
+              <p className="text-sm text-text-light mt-1">
+                {signal.subtitle}
+              </p>
+            </div>
+          ))}
         </motion.div>
-      </div>
       </div>
     </section>
   );
@@ -266,45 +325,134 @@ const Hero = () => {
 
 const About = () => {
   return (
-    <section id="over" className="py-32 relative bg-bg-base overflow-hidden">
+    <section id="over" className="py-24 md:py-32 relative bg-bg-base overflow-hidden">
       {/* Clearly visible background image from practice space */}
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: "url('https://i.ibb.co/Dh8FJpd/IMG-20260515-143335aang.jpg')" }}
       />
-      <div className="absolute inset-0 bg-bg-base/40 backdrop-blur-[0.5px]" />
-      <div className="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center gap-16 relative z-10">
-        <div className="w-full md:w-1/2">
-          <div className="relative rounded-[2.5rem] overflow-hidden aspect-[4/5] shadow-2xl border-4 border-white/80 bg-white">
+      <div className="absolute inset-0 bg-bg-base/55 backdrop-blur-[1px]" />
+      <div className="max-w-7xl mx-auto px-6 md:px-12 grid md:grid-cols-12 items-stretch gap-10 md:gap-14 relative z-10">
+        <div className="md:col-span-5">
+          <div className="relative rounded-[2rem] overflow-hidden aspect-[4/5] md:h-full shadow-xl border-4 border-white/90 bg-white">
             <img 
               src="https://i.ibb.co/hJs4W3S7/IMG-20260515-145604aang.jpg" 
               alt="Martin - Ademcoach" 
               className="w-full h-full object-cover"
               referrerPolicy="no-referrer"
             />
-            {/* Decorative element */}
-            <div className="absolute -bottom-6 -right-6 w-32 h-32 bg-powder-blue/30 rounded-full blur-2xl"></div>
           </div>
         </div>
-        <div className="w-full md:w-1/2">
-          <div className="bg-white/95 backdrop-blur-md p-8 md:p-12 rounded-[2.5rem] shadow-xl border border-white/80">
-            <div className="inline-flex items-center justify-center px-8 py-3 rounded-full bg-white/80 border border-powder-blue/40 shadow-sm mb-6">
-              <h2 className="text-powder-blue font-bold tracking-widest uppercase text-xl md:text-2xl drop-shadow-sm text-center">
-                Over <span className="font-light">Martin</span>
-              </h2>
-            </div>
-            <h3 className="text-xl md:text-2xl text-powder-blue font-medium mb-6">
+        <div className="md:col-span-7 flex">
+          <div className="bg-white/95 backdrop-blur-md p-8 md:p-12 rounded-[2rem] shadow-lg border border-powder-blue/25 flex flex-col justify-center w-full">
+            <p className="text-xs font-semibold tracking-widest uppercase text-slate-blue mb-3">
+              Kennismaking
+            </p>
+            <h2 className="font-display text-3xl md:text-4xl font-semibold text-slate-blue mb-3 text-balance">
+              Over Martin
+            </h2>
+            <h3 className="text-lg md:text-xl text-slate-blue/85 font-medium mb-6">
               Geef je adem de ruimte, geef jezelf rust.
             </h3>
-            <div className="space-y-6 text-text-dark/85 font-light text-base md:text-lg leading-relaxed">
+            <div className="space-y-5 text-text-dark/85 text-base md:text-lg leading-relaxed">
               <p>
                 Ik ben Martin, mijn eigen reis met ademwerk begon vanuit een zoektocht naar een betere balans tussen mijn werk en privéleven. Pas toen ik zelf een verbonden ademhalingssessie ontving, ervaarde ik de werkelijke kracht en helende potentie van de adem. Die ervaring was zo’n eye-opener dat ik besloot het eigen te maken en nadat ik mijn opleiding bij het Ruach ademcentrum had afgerond, deze kennis door gaan geven.
               </p>
               <p>
-                Naast mijn werk als gecertificeerd ademcoach ben ik werkzaam als <a href="https://www.sdw.nl/over-sdw/ervaringen/stap-voor-stap-krijgt-michael-zijn-leven-terug" target="_blank" rel="noopener noreferrer" className="underline hover:text-powder-blue transition-colors font-medium">Persoonlijk Begeleider in de gehandicaptenzorg.</a> Het begeleiden van mensen zit in mijn natuur; ik ben geduldig, rustig en empathisch. Tijdens mijn ademsessies creëer ik een veilige bedding waarin ik werk met zachtheid, lichte aanraking, drukpunten, muziek, geluid en energie.
+                Naast mijn werk als gecertificeerd ademcoach ben ik werkzaam als <a href="https://www.sdw.nl/over-sdw/ervaringen/stap-voor-stap-krijgt-michael-zijn-leven-terug" target="_blank" rel="noopener noreferrer" className="text-slate-blue underline underline-offset-4 hover:text-leaf-green-dark transition-colors font-medium">Persoonlijk Begeleider in de gehandicaptenzorg.</a> Het begeleiden van mensen zit in mijn natuur; ik ben geduldig, rustig en empathisch. Tijdens mijn ademsessies creëer ik een veilige bedding waarin ik werk met zachtheid, lichte aanraking, drukpunten, muziek, geluid en energie.
               </p>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+const SessionProcess = () => {
+  const steps = [
+    {
+      step: "01",
+      title: "Intake & Intentie",
+      meta: "Voorbereiding · ca. 15 min",
+      desc: "We nemen rustig de tijd om kennis te maken, je hulpvraag of spanning te bespreken en een heldere intentie voor de sessie neer te zetten."
+    },
+    {
+      step: "02",
+      title: "De Verbonden Ademsessie",
+      meta: "Ademwerk · ca. 50 min",
+      desc: "Terwijl je comfortabel en warm ligt, begeleid ik je in een vloeiend ademritme. Met stem, muziek en eventueel lichte drukpunten ontstaat er ruimte om los te laten."
+    },
+    {
+      step: "03",
+      title: "Rust & Integratie",
+      meta: "Landen & nazorg · ca. 25 min",
+      desc: "Na de actieve ademfase volgt een diepe rustfase zodat je zenuwstelsel kan kalmeren en je lichaam alles integreert. We sluiten af met een korte nabespreking."
+    }
+  ];
+
+  return (
+    <section id="werkwijze" className="py-24 md:py-28 relative bg-white overflow-hidden border-y border-powder-blue/25">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center max-w-2xl mx-auto mb-14"
+        >
+          <p className="text-xs font-semibold tracking-widest uppercase text-slate-blue mb-3">
+            Van intake tot integratie
+          </p>
+          <h2 className="font-display text-3xl md:text-4xl font-semibold text-slate-blue text-balance mb-4">
+            Zo verloopt een ademsessie
+          </h2>
+          <p className="text-base md:text-lg text-text-dark/80 leading-relaxed">
+            Een sessie is een veilig en gestructureerd proces, volledig afgestemd op jouw tempo en wat er op dat moment nodig is.
+          </p>
+        </motion.div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {steps.map((item, idx) => (
+            <motion.div
+              key={item.step}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.5, delay: idx * 0.1 }}
+              className="bg-bg-base/70 p-8 md:p-9 rounded-2xl border border-powder-blue/35 flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-baseline justify-between gap-4 mb-5 pb-4 border-b border-powder-blue/30">
+                  <span className="font-display text-3xl font-semibold text-slate-blue tabular-nums">
+                    {item.step}.
+                  </span>
+                  <span className="text-xs font-medium text-text-light">
+                    {item.meta}
+                  </span>
+                </div>
+                <h3 className="font-display text-xl md:text-2xl font-medium text-text-dark mb-3">
+                  {item.title}
+                </h3>
+                <p className="text-text-dark/80 text-base leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        <div className="mt-12 text-center">
+          <a
+            href="#contact-form"
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth' });
+            }}
+            className="inline-flex items-center justify-center px-8 py-3.5 bg-leaf-green-dark text-white text-base font-medium rounded-full hover:bg-forest-green transition-colors duration-200 shadow-sm whitespace-nowrap shrink-0"
+          >
+            Plan een sessie
+          </a>
         </div>
       </div>
     </section>
@@ -315,38 +463,33 @@ const Aanbod = () => {
   return (
     <section 
       id="methode" 
-      className="py-32 relative bg-bg-base overflow-hidden"
+      className="py-24 md:py-32 relative bg-bg-base overflow-hidden"
     >
       {/* Background Image from practice space - clearly visible */}
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: "url('https://i.ibb.co/R4BBkvQx/IMG-20260515-142622aang.jpg')" }}
       />
-      <div className="absolute inset-0 bg-bg-base/45 backdrop-blur-[0.5px]" />
-      {/* Decorative ambient background elements */}
-      <div className="absolute top-[-10%] right-[-5%] w-[45vw] h-[45vw] rounded-full bg-powder-blue/20 blur-[120px] pointer-events-none"></div>
-      <div className="absolute bottom-[-10%] left-[-5%] w-[45vw] h-[45vw] rounded-full bg-soft-lavender/30 blur-[120px] pointer-events-none"></div>
-      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        
-        <div className="text-center max-w-3xl mx-auto mb-16 relative">
-          <div className="inline-flex items-center justify-center px-8 py-4 rounded-full bg-white/80 border border-powder-blue/40 shadow-lg shadow-powder-blue/10 backdrop-blur-md mb-8">
-            <h2 className="text-powder-blue font-bold tracking-widest uppercase text-xl md:text-3xl drop-shadow-sm text-center">
-              Aanbod & Tarieven
-            </h2>
-          </div>
+      <div className="absolute inset-0 bg-gradient-to-b from-bg-base/80 via-bg-base/55 to-bg-base/75 backdrop-blur-[1px]" />
 
-          <div className="bg-white/90 backdrop-blur-md p-6 md:p-8 rounded-3xl shadow-xl border border-white/80 mt-8 mx-auto max-w-2xl">
-            <p className="text-lg text-text-dark/90 font-light leading-relaxed">
-              Kies de sessie die bij je past of vraag naar andere mogelijkheden. Of je nu een eerste stap wilt zetten of klaar bent voor een dieper traject, ik begeleid je graag op jouw pad naar meer rust en ruimte.
-            </p>
-          </div>
+      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+        <div className="text-center max-w-2xl mx-auto mb-14">
+          <p className="text-xs font-semibold tracking-widest uppercase text-slate-blue mb-3">
+            Begeleiding op maat
+          </p>
+          <h2 className="font-display text-3xl md:text-4xl font-semibold text-slate-blue text-balance mb-4">
+            Aanbod & Tarieven
+          </h2>
+          <p className="text-base md:text-lg text-text-dark/85 leading-relaxed">
+            Kies de sessie die bij je past of vraag naar andere mogelijkheden. Of je nu een eerste stap wilt zetten of klaar bent voor een dieper traject, ik begeleid je graag op jouw pad naar meer rust en ruimte.
+          </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {[
             {
               title: "Ademsessie Individueel",
-              price: <div className="flex items-center justify-center h-[84px]">€ 80,00</div>,
+              price: <span className="tabular-nums">€ 80,00</span>,
               details: [
                 { icon: <User size={18} />, text: "1 ademsessie" },
                 { icon: <MapPin size={18} />, text: "Locatie: Bergen op Zoom" },
@@ -355,12 +498,11 @@ const Aanbod = () => {
               ],
               buttonText: "Neem contact op",
               buttonHref: "#contact-form",
-              isExternal: false,
-              popular: false
+              isExternal: false
             },
             {
               title: "Adempakket Individueel",
-              price: <div className="flex items-center justify-center h-[84px]">€ 299,00</div>,
+              price: <span className="tabular-nums">€ 299,00</span>,
               details: [
                 { icon: <User size={18} />, text: "4 ademsessies" },
                 { icon: <MapPin size={18} />, text: "Locatie: Bergen op Zoom" },
@@ -369,60 +511,48 @@ const Aanbod = () => {
               ],
               buttonText: "Neem contact op",
               buttonHref: "#contact-form",
-              isExternal: false,
-              popular: false
+              isExternal: false
             },
             {
               title: "Ademcirkel",
               price: (
-                <div className="flex items-center justify-center h-[84px]">
-                  <a 
-                    href="https://hipsy.nl/nieuwe-adem" 
-                    target="_blank" 
-                    rel="noopener noreferrer" 
-                    className="text-2xl md:text-3xl text-leaf-green hover:underline font-semibold transition-colors"
-                  >
-                    Zie Hipsy!
-                  </a>
-                </div>
+                <a 
+                  href="https://hipsy.nl/nieuwe-adem" 
+                  target="_blank" 
+                  rel="noopener noreferrer" 
+                  className="text-2xl md:text-3xl text-leaf-green-dark hover:underline font-semibold transition-colors"
+                >
+                  Zie Hipsy!
+                </a>
               ),
-              priceSubtext: undefined,
               details: [
-                { icon: <Users size={18} />, text: "Groepssessie (kleine of grote groep)" },
+                { icon: <Users size={18} />, text: "Groepssessie" },
                 { icon: <MapPin size={18} />, text: "Locatie: Bergen op Zoom" },
                 { icon: <Clock size={18} />, text: "Tijd: ca 120 min" },
                 { icon: <Info size={18} />, text: "Verbonden ademen in veilige bedding" }
               ],
               buttonText: "Zie Hipsy!",
               buttonHref: "https://hipsy.nl/nieuwe-adem",
-              isExternal: true,
-              popular: false
+              isExternal: true
             }
           ].map((item, i) => (
             <motion.div
               key={i}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ delay: i * 0.2, duration: 0.6 }}
-              className={`relative bg-white/95 backdrop-blur-md p-10 rounded-[2rem] border ${item.popular ? 'border-leaf-green shadow-xl shadow-leaf-green/10' : 'border-white shadow-xl shadow-black/5'} hover:border-soft-lavender hover:bg-white transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-powder-blue/20 flex flex-col h-full text-center`}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ delay: i * 0.1, duration: 0.5 }}
+              className="relative bg-white/95 backdrop-blur-md p-8 md:p-10 rounded-[2rem] border border-powder-blue/30 shadow-md hover:border-slate-blue/40 hover:shadow-xl transition-all duration-200 flex flex-col h-full text-center"
             >
-              {item.popular && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 bg-leaf-green text-white px-4 py-1 rounded-full text-sm font-medium tracking-wide">
-                  Aanbieding
-                </div>
-              )}
-              
-              <h3 className="text-2xl font-medium text-text-dark mb-2">{item.title}</h3>
-              <div className="mb-8 flex justify-center items-end gap-2">
-                <div className="text-4xl font-medium text-powder-blue">{item.price}</div>
-                {item.priceSubtext && <span className="text-text-dark/60 text-sm mb-2">{item.priceSubtext}</span>}
+              <h3 className="font-display text-2xl font-medium text-text-dark mb-4">{item.title}</h3>
+              <div className="mb-8 flex justify-center items-center min-h-[64px]">
+                <div className="text-3xl md:text-4xl font-semibold text-slate-blue">{item.price}</div>
               </div>
               
-              <ul className="space-y-4 mb-10 flex-grow">
+              <ul className="space-y-3.5 mb-10 flex-grow border-t border-powder-blue/25 pt-6 text-left">
                 {item.details.map((detail, idx) => (
-                  <li key={idx} className="flex flex-col items-center justify-center gap-2 text-text-dark/80 font-light">
-                    <span className="text-ocean-blue">{detail.icon}</span>
+                  <li key={idx} className="flex items-start gap-3 text-text-dark/85 text-sm md:text-base">
+                    <span className="text-slate-blue shrink-0 mt-0.5">{detail.icon}</span>
                     <span className="leading-relaxed">{detail.text}</span>
                   </li>
                 ))}
@@ -436,7 +566,7 @@ const Aanbod = () => {
                   e.preventDefault();
                   document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth' });
                 } : undefined}
-                className="w-full py-4 rounded-full font-medium transition-colors shadow-sm text-center block bg-leaf-green text-white hover:bg-leaf-green/90"
+                className="w-full py-3.5 px-6 rounded-full font-medium transition-colors duration-200 shadow-sm text-center block bg-leaf-green-dark text-white hover:bg-forest-green whitespace-nowrap"
               >
                 {item.buttonText}
               </a>
@@ -449,7 +579,6 @@ const Aanbod = () => {
 };
 
 const Benefits = () => {
-  const [currentTestimonial, setCurrentTestimonial] = useState(0);
   const [currentReviewIndex, setCurrentReviewIndex] = useState(0);
   const [visibleReviewCount, setVisibleReviewCount] = useState(1);
   const [isHovered, setIsHovered] = useState(false);
@@ -459,7 +588,7 @@ const Benefits = () => {
     { name: "Remon Kleijn", text: "Martin is een fijn en rustig persoon. Hij begeleid je goed. En stelt je erg op je gemak. Ben normaal best gesloten. Maar tijdens de ademsessie kwamen er de nodige emoties los. Na de sessie wordt er veel aandacht gegeven. En voelde mij hierdoor erg ontspannen en opgelucht. Zitten er emoties vast. Zou ii de ademsessie erg aanraden." },
     { name: "Francien Klap", text: "In 1 woord WOW!!! Als ik iets heel erg belangrijk vind is het wel je veilig voelen bij een therapeut! Ik heb bij Martin een liefdevolle, zachte en veilige bedding ervaren. Van het begin tot het eind van de sessie een goede uitleg gehad en een hele fijne begeleiding. Er kwam het nodige los en ik kijk nu al uit naar een volgende sessie! Al veel healing werk gedaan, en op dit moment brengt mij dit weer een stap verder en dichter naar mijn ware zelf. Dankjewel Martin ❤️" },
     { name: "Sofie Stes", text: "De ademsessie was een mooie ervaring. Martin's begeleiding was rustig, ontspannen en professioneel. Aangename praktijkruimte. Zeker een aanrader." },
-    { name: "Brigitte Wensveen", text: "Als je een rustige ademcoach zoekt ben je bij Martin aan het goede adres. Martin is een echt mensenmens en neemt de tijd om een ontspannen omgeving te creëren waarin je je veilig kunt voelen. Hij begeleidt je vakkundig door de ademsessie and heeft oog voor wat er met je gebeurt en zegt op de juiste momenten de juiste dingen, zeker niet te veel maar ook niet te weinig. Na de ademsessie zat ik meer ontspannen in mijn lijf en was ik verbaasd hoeveel er los geademd was waarvan ik me niet eens bewust was dat het vastzat. Dank je wel Martin." },
+    { name: "Brigitte Wensveen", text: "Als je een rustige ademcoach zoekt ben je bij Martin aan het goede adres. Martin is een echt mensenmens en neemt de tijd om een ontspannen omgeving te creëren waarin je je veilig kunt voelen. Hij begeleidt je vakkundig door de ademsessie en heeft oog voor wat er met je gebeurt en zegt op de juiste momenten de juiste dingen, zeker niet te veel maar ook niet te weinig. Na de ademsessie zat ik meer ontspannen in mijn lijf en was ik verbaasd hoeveel er los geademd was waarvan ik me niet eens bewust was dat het vastzat. Dank je wel Martin." },
     { name: "Sabine", text: "Martin is een warm persoon die zich inleeft en een persoonlijke aanpak heeft. Hij legt goed uit wat je kunt verwachten en stemt muziek op wat voor jou het beste werkt tijdens de sessie. Er treedt van alles in werking en dat merk je in je lichaam. Maar nadien voel je letterlijk meer lucht en positiviteit." }
   ];
 
@@ -480,7 +609,6 @@ const Benefits = () => {
 
   const maxReviewIndex = Math.max(0, googleReviews.length - visibleReviewCount);
 
-  // Autoplay to rotate reviews automatically every 5 seconds
   useEffect(() => {
     if (isHovered || maxReviewIndex <= 0) return;
     const interval = setInterval(() => {
@@ -515,57 +643,37 @@ const Benefits = () => {
     setCurrentReviewIndex((prev) => (prev === 0 ? maxReviewIndex : prev - 1));
   };
 
-  const testimonials = [
-    { name: "Sander V.", text: "De sessie bij Martin was een openbaring. De onrust in mijn hoofd die ik al jaren voelde, was na één keer ademen een stuk minder. Hij stelt je enorm op je gemak." },
-    { name: "Lisa", text: "Door de ademcirkel ben ik weer in contact gekomen met mijn lichaam. Martin begeleidt het proces heel professioneel en liefdevol. Absolute aanrader voor iedereen met een druk leven." },
-    { name: "Thomas", text: "Ik kwam binnen met veel opgebouwde werkstress. Door de verbonden ademhaling kwam er zoveel los, gevolgd door een diepe rust die ik in geen tijden had ervaren." },
-    { name: "Anoniem", text: "Een hele veilige en warme bedding om met jezelf aan de slag te gaan. De inzichten die ik kreeg tijdens de rustfase waren ongelooflijk waardevol voor mijn herstel." }
-  ];
-
-  const nextTestimonial = () => {
-    setCurrentTestimonial((prev) => (prev + 1) % testimonials.length);
-  };
-
-  const prevTestimonial = () => {
-    setCurrentTestimonial((prev) => (prev - 1 + testimonials.length) % testimonials.length);
-  };
-
   return (
-    <section id="resultaten" className="py-32 relative bg-bg-base overflow-hidden">
+    <section id="resultaten" className="py-24 md:py-32 relative bg-bg-base overflow-hidden">
       {/* Background Image from practice space - clearly visible */}
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: "url('https://i.ibb.co/wNhXLLSw/IMG-20260515-142957aang.jpg')" }}
       />
-      <div className="absolute inset-0 bg-bg-base/40 backdrop-blur-[0.5px]" />
-      {/* Decorative ambient background elements */}
-      <div className="absolute top-1/4 right-[-5%] w-[45vw] h-[45vw] rounded-full bg-soft-lavender/30 blur-[120px] pointer-events-none"></div>
-      <div className="absolute bottom-1/4 left-[-5%] w-[45vw] h-[45vw] rounded-full bg-powder-blue/20 blur-[120px] pointer-events-none"></div>
+      <div className="absolute inset-0 bg-gradient-to-b from-bg-base/80 via-bg-base/55 to-bg-base/75 backdrop-blur-[1px]" />
       
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
-        <div className="max-w-3xl mx-auto mb-24">
+        <div className="max-w-3xl mx-auto mb-20">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8 }}
-            className="text-center mb-16"
+            transition={{ duration: 0.6 }}
+            className="text-center mb-12"
           >
-            <div className="inline-flex items-center justify-center px-8 py-4 rounded-full bg-white/60 border border-powder-blue/40 shadow-lg shadow-powder-blue/10 backdrop-blur-md mb-6">
-              <h2 className="text-powder-blue font-bold tracking-widest uppercase text-xl md:text-3xl drop-shadow-sm text-center">
-                Wat brengt het jou?
-              </h2>
-            </div>
-            <p className="text-xl md:text-2xl text-text-dark font-semibold mt-2">
+            <p className="text-xs font-semibold tracking-widest uppercase text-slate-blue mb-3">
               De kracht van verbonden ademhaling
             </p>
+            <h2 className="font-display text-3xl md:text-4xl font-semibold text-slate-blue text-balance">
+              Wat brengt het jou?
+            </h2>
           </motion.div>
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="space-y-10"
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="space-y-6"
           >
               {[
                 {
@@ -585,13 +693,13 @@ const Benefits = () => {
                   desc: "De techniek verlaagt de drempel naar het onderbewustzijn, waardoor u bewuster wordt van lichamelijke sensaties en opgeslagen emoties. Dit vergroot het zelfbewustzijn en leert u te luisteren naar de subtiele signalen van uw lichaam. Deze versterkte verbinding met uw eigen kern helpt om meer te vertrouwen op uw innerlijk weten en intuïtie."
                 }
               ].map((benefit, i) => (
-                <div key={i} className="flex gap-6 group p-6 rounded-[2rem] bg-white/90 backdrop-blur-sm border border-white/80 shadow-sm hover:border-soft-lavender/60 hover:bg-white hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-                  <div className="flex-shrink-0 w-12 h-12 rounded-full bg-leaf-green flex items-center justify-center mt-1 group-hover:bg-leaf-green/90 transition-colors duration-300">
-                    <Wind size={24} className="text-white" />
+                <div key={i} className="flex flex-col sm:flex-row gap-5 p-7 rounded-2xl bg-white/95 backdrop-blur-sm border border-powder-blue/25 shadow-sm hover:shadow-md transition-all duration-200">
+                  <div className="flex-shrink-0 w-11 h-11 rounded-full bg-leaf-green-dark flex items-center justify-center mt-0.5">
+                    <Wind size={20} className="text-white" />
                   </div>
                   <div>
-                    <h3 className="text-2xl font-medium text-text-dark mb-3">{benefit.title}</h3>
-                    <p className="text-text-dark/70 font-light leading-relaxed">{benefit.desc}</p>
+                    <h3 className="font-display text-xl md:text-2xl font-medium text-text-dark mb-2.5">{benefit.title}</h3>
+                    <p className="text-text-dark/80 text-base leading-relaxed">{benefit.desc}</p>
                   </div>
                 </div>
               ))}
@@ -600,23 +708,28 @@ const Benefits = () => {
 
         {/* Google Reviews Sectie */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.8, delay: 0.2 }}
+          transition={{ duration: 0.6 }}
           className="mt-16 w-full"
         >
-          <div className="text-center mb-16">
-            <div className="inline-flex items-center justify-center px-8 py-4 rounded-full bg-white/60 border border-powder-blue/40 shadow-lg shadow-powder-blue/10 backdrop-blur-md mb-6">
-              <h3 className="text-powder-blue font-bold tracking-widest uppercase text-xl md:text-3xl drop-shadow-sm text-center">Ervaringen van anderen</h3>
-            </div>
-            <div className="flex items-center justify-center gap-2 text-text-dark/80 text-lg">
-              <span className="font-semibold">Uitstekend</span>
-              <div className="flex text-[#FFC107] text-xl">
+          <div className="text-center mb-12">
+            <p className="text-xs font-semibold tracking-widest uppercase text-slate-blue mb-3">
+              Cliëntverhalen
+            </p>
+            <h3 className="font-display text-3xl md:text-4xl font-semibold text-slate-blue text-balance mb-4">
+              Ervaringen van anderen
+            </h3>
+            <p className="inline-flex flex-wrap items-center justify-center gap-2 text-text-dark text-base font-medium">
+              <span>Uitstekend</span>
+              <span aria-hidden="true" className="text-text-light">·</span>
+              <span className="text-[#C88A00] text-lg tracking-wide" aria-label="5 van 5 sterren">
                 ★★★★★
-              </div>
-              <span className="text-sm font-normal text-text-dark/60 ml-2">op basis van Google Reviews</span>
-            </div>
+              </span>
+              <span aria-hidden="true" className="text-text-light">·</span>
+              <span className="text-sm font-normal text-text-dark/80">op basis van Google Reviews</span>
+            </p>
           </div>
 
           <div 
@@ -678,14 +791,14 @@ const Benefits = () => {
               <>
                 <button
                   onClick={prevReview}
-                  className="absolute left-[-15px] md:left-[-25px] top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 bg-white rounded-full shadow-lg border border-gray-100 flex items-center justify-center text-text-dark hover:text-powder-blue hover:scale-105 active:scale-95 transition-all duration-300 z-20"
+                  className="absolute left-[-15px] md:left-[-25px] top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 bg-white rounded-full shadow-md border border-powder-blue/30 flex items-center justify-center text-slate-blue hover:bg-bg-base hover:scale-105 active:scale-95 transition-all duration-200 z-20 cursor-pointer"
                   aria-label="Vorige review"
                 >
                   <ChevronLeft size={20} />
                 </button>
                 <button
                   onClick={nextReview}
-                  className="absolute right-[-15px] md:right-[-25px] top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 bg-white rounded-full shadow-lg border border-gray-100 flex items-center justify-center text-text-dark hover:text-powder-blue hover:scale-105 active:scale-95 transition-all duration-300 z-20"
+                  className="absolute right-[-15px] md:right-[-25px] top-1/2 -translate-y-1/2 w-10 h-10 md:w-12 md:h-12 bg-white rounded-full shadow-md border border-powder-blue/30 flex items-center justify-center text-slate-blue hover:bg-bg-base hover:scale-105 active:scale-95 transition-all duration-200 z-20 cursor-pointer"
                   aria-label="Volgende review"
                 >
                   <ChevronRight size={20} />
@@ -700,8 +813,8 @@ const Benefits = () => {
                   <button
                     key={index}
                     onClick={() => setCurrentReviewIndex(index)}
-                    className={`w-2.5 h-2.5 rounded-full transition-all duration-300 ${
-                      currentReviewIndex === index ? 'bg-powder-blue w-6' : 'bg-powder-blue/30 hover:bg-powder-blue/60'
+                    className={`h-2.5 rounded-full transition-all duration-200 cursor-pointer ${
+                      currentReviewIndex === index ? 'bg-slate-blue w-6' : 'bg-slate-blue/30 w-2.5 hover:bg-slate-blue/60'
                     }`}
                     aria-label={`Ga naar slide ${index + 1}`}
                   />
@@ -787,39 +900,43 @@ const FAQ = () => {
   return (
     <section 
       id="faq" 
-      className="py-32 relative bg-bg-base overflow-hidden"
+      className="py-24 md:py-32 relative bg-bg-base overflow-hidden"
     >
       {/* Background Image from practice space - clearly visible */}
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: "url('https://i.ibb.co/cXTj6JZs/IMG-20260515-143343aang.jpg')" }}
       />
-      <div className="absolute inset-0 bg-bg-base/45 backdrop-blur-[0.5px]" />
-      {/* Decorative ambient background elements */}
-      <div className="absolute top-[-10%] left-[-5%] w-[45vw] h-[45vw] rounded-full bg-powder-blue/20 blur-[120px] pointer-events-none"></div>
-      <div className="absolute bottom-[-10%] right-[-5%] w-[45vw] h-[45vw] rounded-full bg-soft-lavender/30 blur-[120px] pointer-events-none"></div>
-      <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10">
+      <div className="absolute inset-0 bg-gradient-to-b from-bg-base/80 via-bg-base/55 to-bg-base/75 backdrop-blur-[1px]" />
+
+      <div className="max-w-3xl mx-auto px-6 md:px-12 relative z-10">
         <div className="text-center mb-12">
-          <div className="inline-flex items-center justify-center px-8 py-4 rounded-full bg-white/60 border border-powder-blue/40 shadow-lg shadow-powder-blue/10 backdrop-blur-md mb-6">
-            <h2 className="text-powder-blue font-bold tracking-widest uppercase text-xl md:text-3xl drop-shadow-sm text-center">Veelgestelde Vragen</h2>
-          </div>
-          <p className="text-lg md:text-xl text-text-dark/80 font-light mx-auto mt-2">Alles wat je moet weten voor je eerste sessie.</p>
+          <p className="text-xs font-semibold tracking-widest uppercase text-slate-blue mb-3">
+            Praktische informatie
+          </p>
+          <h2 className="font-display text-3xl md:text-4xl font-semibold text-slate-blue text-balance mb-3">
+            Veelgestelde Vragen
+          </h2>
+          <p className="text-base md:text-lg text-text-dark/80 mx-auto">
+            Alles wat je moet weten voor je eerste sessie.
+          </p>
         </div>
 
-        <div className="space-y-6">
+        <div className="space-y-4">
           {faqs.map((faq, i) => (
             <div 
               key={i} 
-              className="bg-white/90 backdrop-blur-sm rounded-[1.5rem] overflow-hidden border border-white/80 shadow-sm hover:border-powder-blue/40 hover:bg-white hover:shadow-md transition-all duration-300"
+              className="bg-white/95 backdrop-blur-sm rounded-2xl overflow-hidden border border-powder-blue/25 shadow-sm hover:border-slate-blue/40 hover:shadow-md transition-all duration-200"
             >
               <button
-                className="w-full px-8 py-6 text-left flex justify-between items-center focus:outline-none"
+                className="w-full px-6 md:px-8 py-5 text-left flex justify-between items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-blue cursor-pointer"
                 onClick={() => setOpenIndex(openIndex === i ? null : i)}
+                aria-expanded={openIndex === i}
               >
-                <span className="text-lg font-medium text-text-dark pr-8">{faq.q}</span>
-                <div className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 transition-colors duration-300 ${openIndex === i ? 'bg-powder-blue text-white' : 'bg-soft-lavender text-powder-blue'}`}>
+                <span className="text-base md:text-lg font-medium text-text-dark pr-6">{faq.q}</span>
+                <div className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 transition-colors duration-200 ${openIndex === i ? 'bg-slate-blue text-white' : 'bg-soft-lavender/70 text-slate-blue'}`}>
                   <ChevronDown 
-                    className={`transition-transform duration-300 ${openIndex === i ? 'rotate-180' : ''}`} 
+                    className={`transition-transform duration-200 ${openIndex === i ? 'rotate-180' : ''}`} 
                     size={20} 
                   />
                 </div>
@@ -830,9 +947,9 @@ const FAQ = () => {
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: 'auto', opacity: 1 }}
                     exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.3 }}
+                    transition={{ duration: 0.2 }}
                   >
-                    <div className="px-8 pb-8 pt-2 text-text-dark/70 font-light leading-relaxed text-lg">
+                    <div className="px-6 md:px-8 pb-6 pt-1 text-text-dark/80 leading-relaxed text-base">
                       {faq.a}
                     </div>
                   </motion.div>
@@ -982,17 +1099,14 @@ const CTA = () => {
   return (
     <section 
       id="contact" 
-      className="py-32 relative bg-bg-base overflow-hidden"
+      className="py-24 md:py-32 relative bg-bg-base overflow-hidden"
     >
       {/* Background Image from practice space - clearly visible */}
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: "url('https://i.ibb.co/hJs4W3S7/IMG-20260515-145604aang.jpg')" }}
       />
-      <div className="absolute inset-0 bg-bg-base/45 backdrop-blur-[0.5px]" />
-      {/* Decorative ambient background elements */}
-      <div className="absolute top-1/4 right-[-5%] w-[45vw] h-[45vw] rounded-full bg-soft-lavender/30 blur-[120px] pointer-events-none"></div>
-      <div className="absolute bottom-1/4 left-[-5%] w-[45vw] h-[45vw] rounded-full bg-powder-blue/20 blur-[120px] pointer-events-none"></div>
+      <div className="absolute inset-0 bg-gradient-to-b from-bg-base/80 via-bg-base/55 to-bg-base/80 backdrop-blur-[1px]" />
 
       {/* Toast Notification - positioned away from bottom-right floating socials */}
       <AnimatePresence>
@@ -1002,14 +1116,14 @@ const CTA = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.9 }}
             className={`fixed bottom-6 left-1/2 -translate-x-1/2 md:left-8 md:translate-x-0 md:bottom-8 z-[110] px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 max-w-md w-[90%] md:w-auto ${
-              toast.type === 'success' ? 'bg-white text-leaf-green border border-leaf-green/20' : 'bg-white text-red-500 border border-red-500/20'
+              toast.type === 'success' ? 'bg-white text-leaf-green-dark border border-leaf-green-dark/20' : 'bg-white text-red-600 border border-red-600/20'
             }`}
           >
             {toast.type === 'success' ? <CheckCircle2 size={24} className="flex-shrink-0" /> : <XCircle size={24} className="flex-shrink-0" />}
             <span className="font-medium text-text-dark text-sm md:text-base leading-snug">{toast.message}</span>
             <button 
               onClick={() => setToast(prev => ({ ...prev, show: false }))}
-              className="ml-auto text-text-dark/40 hover:text-text-dark transition-colors p-1"
+              className="ml-auto text-text-dark/50 hover:text-text-dark transition-colors p-1 cursor-pointer"
               aria-label="Sluit melding"
             >
               <X size={18} />
@@ -1020,55 +1134,61 @@ const CTA = () => {
 
       <div className="max-w-5xl mx-auto px-6 md:px-12 relative z-10">
         <div className="text-center relative z-10">
-          <div className="inline-flex items-center justify-center px-8 py-4 flex-wrap rounded-full bg-white/60 border border-powder-blue/40 shadow-lg shadow-powder-blue/10 backdrop-blur-md mb-16 mx-auto w-full max-w-4xl">
-            <h2 className="text-powder-blue font-bold tracking-widest uppercase text-xl md:text-3xl drop-shadow-sm text-center w-full">
+          <div className="max-w-2xl mx-auto mb-12">
+            <p className="text-xs font-semibold tracking-widest uppercase text-slate-blue mb-3">
+              Kennismaking & Aanmelden
+            </p>
+            <h2 className="font-display text-3xl md:text-4xl font-semibold text-slate-blue text-balance mb-4">
               Klaar om je adem in beweging te zetten?
             </h2>
+            <p className="text-base md:text-lg text-text-dark/85">
+              Neem vrijblijvend contact op voor vragen of het plannen van een eerste ademsessie in Bergen op Zoom.
+            </p>
           </div>
 
           <div id="contact-form" className="max-w-xl mx-auto scroll-mt-24">
             <form 
               ref={formRef}
               onSubmit={handleSubmit}
-              className="bg-white/90 backdrop-blur-md p-8 md:p-10 rounded-[2rem] border border-white shadow-xl text-left"
+              className="bg-white/95 backdrop-blur-md p-8 md:p-10 rounded-[2rem] border border-powder-blue/25 shadow-xl text-left"
             >
-                <div className="mb-6">
-                  <label htmlFor="name" className="block text-text-dark/80 font-medium mb-2 ml-1">Naam *</label>
+                <div className="mb-5">
+                  <label htmlFor="name" className="block text-text-dark font-medium text-sm mb-2 ml-1">Naam *</label>
                   <input 
                     type="text" 
                     id="name" 
                     name="name"
                     value={formData.name}
                     onChange={handleInputChange}
-                    className="w-full px-5 py-4 rounded-2xl border border-soft-lavender/60 bg-white/90 focus:outline-none focus:ring-2 focus:ring-powder-blue/40 focus:border-powder-blue transition-all placeholder:text-text-dark/40"
+                    className="w-full px-4 py-3.5 rounded-xl border border-powder-blue/50 bg-white focus:outline-none focus:ring-2 focus:ring-slate-blue/30 focus:border-slate-blue transition-all placeholder:text-text-light"
                     placeholder="Jouw naam"
                     required
                     disabled={isSubmitting}
                   />
                 </div>
-                <div className="mb-6">
-                  <label htmlFor="email" className="block text-text-dark/80 font-medium mb-2 ml-1">E-mailadres *</label>
+                <div className="mb-5">
+                  <label htmlFor="email" className="block text-text-dark font-medium text-sm mb-2 ml-1">E-mailadres *</label>
                   <input 
                     type="email" 
                     id="email" 
                     name="email"
                     value={formData.email}
                     onChange={handleInputChange}
-                    className="w-full px-5 py-4 rounded-2xl border border-soft-lavender/60 bg-white/90 focus:outline-none focus:ring-2 focus:ring-powder-blue/40 focus:border-powder-blue transition-all placeholder:text-text-dark/40"
+                    className="w-full px-4 py-3.5 rounded-xl border border-powder-blue/50 bg-white focus:outline-none focus:ring-2 focus:ring-slate-blue/30 focus:border-slate-blue transition-all placeholder:text-text-light"
                     placeholder="jouw@email.nl"
                     required
                     disabled={isSubmitting}
                   />
                 </div>
-                <div className="mb-6">
-                  <label htmlFor="phone" className="block text-text-dark/80 font-medium mb-2 ml-1">Telefoonnummer (optioneel)</label>
+                <div className="mb-5">
+                  <label htmlFor="phone" className="block text-text-dark font-medium text-sm mb-2 ml-1">Telefoonnummer (optioneel)</label>
                   <input 
                     type="tel" 
                     id="phone" 
                     name="phone"
                     value={formData.phone}
                     onChange={handleInputChange}
-                    className="w-full px-5 py-4 rounded-2xl border border-soft-lavender/60 bg-white/90 focus:outline-none focus:ring-2 focus:ring-powder-blue/40 focus:border-powder-blue transition-all placeholder:text-text-dark/40"
+                    className="w-full px-4 py-3.5 rounded-xl border border-powder-blue/50 bg-white focus:outline-none focus:ring-2 focus:ring-slate-blue/30 focus:border-slate-blue transition-all placeholder:text-text-light"
                     placeholder="06 12345678"
                     disabled={isSubmitting}
                   />
@@ -1079,15 +1199,15 @@ const CTA = () => {
                 <input type="hidden" name="from_email" value={formData.email} />
                 <input type="hidden" name="user_email" value={formData.email} />
                 <input type="hidden" name="subject" value={formData.subject} />
-                <div className="mb-8">
-                  <label htmlFor="message" className="block text-text-dark/80 font-medium mb-2 ml-1">Je bericht *</label>
+                <div className="mb-7">
+                  <label htmlFor="message" className="block text-text-dark font-medium text-sm mb-2 ml-1">Je bericht *</label>
                   <textarea 
                     id="message" 
                     name="message"
                     value={formData.message}
                     onChange={handleInputChange}
                     rows={4}
-                    className="w-full px-5 py-4 rounded-2xl border border-soft-lavender/60 bg-white/90 focus:outline-none focus:ring-2 focus:ring-powder-blue/40 focus:border-powder-blue transition-all resize-none placeholder:text-text-dark/40"
+                    className="w-full px-4 py-3.5 rounded-xl border border-powder-blue/50 bg-white focus:outline-none focus:ring-2 focus:ring-slate-blue/30 focus:border-slate-blue transition-all resize-none placeholder:text-text-light"
                     placeholder="Voor meer informatie of het plannen van een ademsessie..."
                     required
                     disabled={isSubmitting}
@@ -1096,7 +1216,7 @@ const CTA = () => {
                 <button 
                   type="submit" 
                   disabled={isSubmitting}
-                  className="w-full py-4 bg-leaf-green text-white rounded-2xl font-medium hover:bg-leaf-green/90 transition-colors shadow-sm text-lg flex justify-center items-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+                  className="w-full py-4 bg-leaf-green-dark text-white rounded-full font-medium hover:bg-forest-green transition-colors duration-200 shadow-sm text-base flex justify-center items-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
                 >
                   {isSubmitting ? (
                     <>
@@ -1133,9 +1253,9 @@ const Footer = ({ onOpenLegal }: FooterProps) => {
                 referrerPolicy="no-referrer"
               />
             </div>
-            <span className="text-xl md:text-2xl font-bold tracking-wide text-white">Nieuwe Adem</span>
+            <span className="font-display text-xl md:text-2xl font-semibold tracking-wide text-white">Nieuwe Adem</span>
           </a>
-          <p className="text-white/70 font-light max-w-sm leading-relaxed">
+          <p className="text-white/80 font-light max-w-sm leading-relaxed">
             Begeleiding naar diepe innerlijke rust en transformatie door de kracht van bewust ademen.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-6">
@@ -1149,7 +1269,7 @@ const Footer = ({ onOpenLegal }: FooterProps) => {
               <span className="flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-tr from-[#f09433] via-[#dc2743] to-[#bc1888] text-white shadow-lg group-hover:scale-105 transition-transform">
                 <Instagram size={20} />
               </span>
-              <span className="text-white/80 font-medium group-hover:text-white transition-colors">
+              <span className="text-white/85 font-medium group-hover:text-white transition-colors">
                 Volg mij via Instagram
               </span>
             </a>
@@ -1165,7 +1285,7 @@ const Footer = ({ onOpenLegal }: FooterProps) => {
                   <path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V7.05c0-1.05.28-1.73 1.76-1.73z" />
                 </svg>
               </span>
-              <span className="text-white/80 font-medium group-hover:text-white transition-colors">
+              <span className="text-white/85 font-medium group-hover:text-white transition-colors">
                 Volg mij via Facebook
               </span>
             </a>
@@ -1173,9 +1293,10 @@ const Footer = ({ onOpenLegal }: FooterProps) => {
         </div>
         <div>
           <h4 className="font-medium mb-6 text-powder-blue tracking-wide">Navigatie</h4>
-          <ul className="space-y-4 text-white/70 font-light">
+          <ul className="space-y-4 text-white/80 font-light">
             <li><a href="#reality-journey" className="hover:text-powder-blue transition-colors">Herken jij jezelf?</a></li>
             <li><a href="#resultaten" className="hover:text-powder-blue transition-colors">Wat brengt het jou?</a></li>
+            <li><a href="#werkwijze" className="hover:text-powder-blue transition-colors">Werkwijze</a></li>
             <li><a href="#methode" className="hover:text-powder-blue transition-colors">Aanbod</a></li>
             <li><a href="#over" className="hover:text-powder-blue transition-colors">Over Martin</a></li>
             <li><a href="#faq" className="hover:text-powder-blue transition-colors">FAQ</a></li>
@@ -1183,23 +1304,23 @@ const Footer = ({ onOpenLegal }: FooterProps) => {
         </div>
         <div>
           <h4 className="font-medium mb-6 text-powder-blue tracking-wide">Contact</h4>
-          <ul className="space-y-4 text-white/70 font-light">
+          <ul className="space-y-4 text-white/80 font-light">
             <li className="flex items-center gap-3">
-              <MapPin size={18} className="text-powder-blue/70" />
+              <MapPin size={18} className="text-powder-blue/80 shrink-0" />
               <span>Bergen op Zoom, Nederland</span>
             </li>
             <li className="flex items-center gap-3">
-              <Phone size={18} className="text-powder-blue/70" />
+              <Phone size={18} className="text-powder-blue/80 shrink-0" />
               <a href="tel:0628348341" className="hover:text-powder-blue transition-colors">0628348341</a>
             </li>
             <li className="flex items-center gap-3">
-              <Mail size={18} className="text-powder-blue/70" />
+              <Mail size={18} className="text-powder-blue/80 shrink-0" />
               <a href="mailto:martin.nieuweadem@gmail.com" className="hover:text-powder-blue transition-colors">martin.nieuweadem@gmail.com</a>
             </li>
           </ul>
         </div>
       </div>
-      <div className="max-w-7xl mx-auto px-6 md:px-12 mt-20 pt-8 border-t border-white/20 text-white/50 text-sm flex flex-col md:flex-row justify-between items-center">
+      <div className="max-w-7xl mx-auto px-6 md:px-12 mt-20 pt-8 border-t border-white/20 text-white/60 text-sm flex flex-col md:flex-row justify-between items-center">
         <p>&copy; {new Date().getFullYear()} Nieuwe Adem. Alle rechten voorbehouden.</p>
         <div className="flex space-x-6 mt-6 md:mt-0 items-center">
           <button 
@@ -1327,7 +1448,7 @@ const LegalModal = ({
         <div className="px-6 py-4 border-t border-gray-100 bg-bg-base/30 flex justify-end">
           <button 
             onClick={onClose}
-            className="px-6 py-2.5 bg-leaf-green text-white rounded-full font-medium hover:bg-leaf-green/90 transition-colors shadow-sm text-sm cursor-pointer"
+            className="px-6 py-2.5 bg-leaf-green-dark text-white rounded-full font-medium hover:bg-forest-green transition-colors shadow-sm text-sm cursor-pointer"
           >
             Sluiten
           </button>
@@ -1369,52 +1490,54 @@ const RealityJourney = () => {
   ];
 
   return (
-    <section className="py-20 relative bg-bg-base overflow-hidden" id="reality-journey">
+    <section className="py-24 md:py-28 relative bg-bg-base overflow-hidden" id="reality-journey">
       {/* Background Image from practice space - clearly visible */}
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: "url('https://i.ibb.co/chNDxFPF/IMG-20260515-142939aang.jpg')" }}
       />
-      <div className="absolute inset-0 bg-bg-base/40 backdrop-blur-[0.5px]" />
-      {/* Decorative ambient background elements */}
-      <div className="absolute top-1/2 left-[-10%] w-[45vw] h-[45vw] -translate-y-1/2 rounded-full bg-soft-lavender/30 blur-[100px] pointer-events-none"></div>
-      <div className="absolute bottom-[-10%] right-[-5%] w-[40vw] h-[40vw] rounded-full bg-powder-blue/20 blur-[120px] pointer-events-none"></div>
+      <div className="absolute inset-0 bg-gradient-to-b from-bg-base/80 via-bg-base/55 to-bg-base/75 backdrop-blur-[1px]" />
       
       <div className="max-w-7xl mx-auto px-6 md:px-12 relative z-10 w-full">
-        
-        <div className="mb-12">
+        <div className="mb-8">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="text-center mb-12"
+            transition={{ duration: 0.6 }}
+            className="text-center max-w-2xl mx-auto mb-12"
           >
-            <div className="inline-flex items-center justify-center px-8 py-4 rounded-full bg-white/60 border border-powder-blue/40 shadow-lg shadow-powder-blue/10 backdrop-blur-md mx-auto">
-              <h2 className="text-powder-blue font-bold tracking-widest uppercase text-xl md:text-3xl drop-shadow-sm text-center">
-                Herken jij jezelf in een van deze signalen?
-              </h2>
-            </div>
+            <p className="text-xs font-semibold tracking-widest uppercase text-slate-blue mb-3">
+              Herkenning
+            </p>
+            <h2 className="font-display text-3xl md:text-4xl font-semibold text-slate-blue text-balance mb-3">
+              Herken jij jezelf in een van deze signalen?
+            </h2>
+            <p className="text-base md:text-lg text-text-dark/80">
+              Klik op een onderwerp om te lezen hoe ademwerk helpt om weer rust te vinden.
+            </p>
           </motion.div>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {realityItems.map((item, idx) => (
               <motion.div 
                 key={idx} 
-                initial={{ opacity: 0, y: 30 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-50px" }}
-                transition={{ duration: 0.7, delay: idx * 0.15, ease: "easeOut" }}
-                className="bg-white/90 backdrop-blur-md rounded-3xl overflow-hidden border border-leaf-green/20 shadow-sm transition-all duration-300 hover:shadow-lg hover:shadow-leaf-green/10 hover:border-leaf-green/40"
+                transition={{ duration: 0.5, delay: idx * 0.08, ease: "easeOut" }}
+                className="bg-white/95 backdrop-blur-md rounded-2xl overflow-hidden border border-powder-blue/25 shadow-sm transition-all duration-200 hover:shadow-md hover:border-leaf-green-dark/40"
               >
                 <button
-                  className="w-full p-8 text-left flex justify-between items-center focus:outline-none"
+                  className="w-full p-7 text-left flex justify-between items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-slate-blue cursor-pointer"
                   onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
+                  aria-expanded={openIndex === idx}
                 >
-                  <span className={`text-xl font-medium transition-colors duration-300 ${openIndex === idx ? 'text-leaf-green' : 'text-text-dark'}`}>
+                  <span className={`font-display text-xl font-medium transition-colors duration-200 ${openIndex === idx ? 'text-leaf-green-dark' : 'text-text-dark'}`}>
                     {item.title}
                   </span>
-                  <div className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 transition-colors duration-300 ${openIndex === idx ? 'bg-leaf-green text-white' : 'bg-leaf-green/10 text-leaf-green'}`}>
+                  <div className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 transition-colors duration-200 ${openIndex === idx ? 'bg-leaf-green-dark text-white' : 'bg-leaf-green/15 text-leaf-green-dark'}`}>
                     <ChevronDown 
-                      className={`transition-transform duration-300 ${openIndex === idx ? 'rotate-180' : ''}`} 
+                      className={`transition-transform duration-200 ${openIndex === idx ? 'rotate-180' : ''}`} 
                       size={20} 
                     />
                   </div>
@@ -1425,9 +1548,9 @@ const RealityJourney = () => {
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
                       exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3 }}
+                      transition={{ duration: 0.2 }}
                     >
-                      <div className="px-8 pb-8 pt-0 text-text-dark/80 font-light leading-relaxed">
+                      <div className="px-7 pb-7 pt-0 text-text-dark/85 text-base leading-relaxed">
                         {item.text}
                       </div>
                     </motion.div>
@@ -1437,7 +1560,6 @@ const RealityJourney = () => {
             ))}
           </div>
         </div>
-
       </div>
     </section>
   )
@@ -1445,19 +1567,19 @@ const RealityJourney = () => {
 
 const FloatingSocials = () => {
   return (
-    <div className="fixed bottom-6 lg:bottom-10 right-6 lg:right-10 z-[100] flex flex-col gap-4">
+    <div className="fixed bottom-5 lg:bottom-8 right-5 lg:right-8 z-[100] flex flex-col gap-3">
       <motion.a
         href="https://www.facebook.com/nieuweadem.nl"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center justify-center w-14 h-14 lg:w-16 lg:h-16 bg-white rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.15)] hover:shadow-[0_8px_40px_rgb(24,119,242,0.35)] hover:-translate-y-1 transition-all duration-300 group"
+        className="flex items-center justify-center w-12 h-12 lg:w-14 lg:h-14 bg-white rounded-full shadow-[0_6px_24px_rgb(0,0,0,0.14)] hover:shadow-[0_8px_32px_rgb(24,119,242,0.3)] hover:-translate-y-0.5 transition-all duration-200 group"
         initial={{ scale: 0, opacity: 0, y: 20 }}
         animate={{ scale: 1, opacity: 1, y: 0 }}
-        transition={{ delay: 1.2, duration: 0.5, type: "spring" }}
+        transition={{ delay: 1.0, duration: 0.4, type: "spring" }}
         aria-label="Volg mij op Facebook"
       >
-        <div className="w-9 h-9 lg:w-11 lg:h-11 rounded-[12px] bg-[#1877F2] flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-          <svg className="text-white w-6 h-6 lg:w-7 lg:h-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <div className="w-8 h-8 lg:w-9 lg:h-9 rounded-[10px] bg-[#1877F2] flex items-center justify-center group-hover:scale-105 transition-transform duration-200">
+          <svg className="text-white w-5 h-5 lg:w-6 lg:h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V7.05c0-1.05.28-1.73 1.76-1.73z" />
           </svg>
         </div>
@@ -1466,27 +1588,27 @@ const FloatingSocials = () => {
         href="https://www.instagram.com/martinnieuweadem/"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center justify-center w-14 h-14 lg:w-16 lg:h-16 bg-white rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.15)] hover:shadow-[0_8px_40px_rgb(225,48,108,0.3)] hover:-translate-y-1 transition-all duration-300 group"
+        className="flex items-center justify-center w-12 h-12 lg:w-14 lg:h-14 bg-white rounded-full shadow-[0_6px_24px_rgb(0,0,0,0.14)] hover:shadow-[0_8px_32px_rgb(225,48,108,0.28)] hover:-translate-y-0.5 transition-all duration-200 group"
         initial={{ scale: 0, opacity: 0, y: 20 }}
         animate={{ scale: 1, opacity: 1, y: 0 }}
-        transition={{ delay: 1.1, duration: 0.5, type: "spring" }}
+        transition={{ delay: 0.9, duration: 0.4, type: "spring" }}
         aria-label="Volg mij op Instagram"
       >
-        <div className="w-9 h-9 lg:w-11 lg:h-11 rounded-[12px] bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-          <Instagram className="text-white w-6 h-6 lg:w-7 lg:h-7" strokeWidth={2.2} />
+        <div className="w-8 h-8 lg:w-9 lg:h-9 rounded-[10px] bg-gradient-to-tr from-[#f9ce34] via-[#ee2a7b] to-[#6228d7] flex items-center justify-center group-hover:scale-105 transition-transform duration-200">
+          <Instagram className="text-white w-5 h-5 lg:w-6 lg:h-6" strokeWidth={2.2} />
         </div>
       </motion.a>
       <motion.a
         href="https://wa.me/31628348341"
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center justify-center w-14 h-14 lg:w-16 lg:h-16 bg-white rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.15)] hover:shadow-[0_8px_40px_rgb(37,211,102,0.3)] hover:-translate-y-1 transition-all duration-300 group"
+        className="flex items-center justify-center w-12 h-12 lg:w-14 lg:h-14 bg-white rounded-full shadow-[0_6px_24px_rgb(0,0,0,0.14)] hover:shadow-[0_8px_32px_rgb(37,211,102,0.28)] hover:-translate-y-0.5 transition-all duration-200 group"
         initial={{ scale: 0, opacity: 0, y: 20 }}
         animate={{ scale: 1, opacity: 1, y: 0 }}
-        transition={{ delay: 1, duration: 0.5, type: "spring" }}
+        transition={{ delay: 0.8, duration: 0.4, type: "spring" }}
         aria-label="Stuur een bericht via WhatsApp"
       >
-        <img src="https://i.ibb.co/S4WzZhJn/whatsapp.png" alt="WhatsApp" className="w-8 h-8 lg:w-10 lg:h-10 object-contain group-hover:scale-110 transition-transform duration-300" />
+        <img src="https://i.ibb.co/S4WzZhJn/whatsapp.png" alt="WhatsApp" className="w-7 h-7 lg:w-9 lg:h-9 object-contain group-hover:scale-105 transition-transform duration-200" referrerPolicy="no-referrer" />
       </motion.a>
     </div>
   );
@@ -1503,6 +1625,7 @@ export default function App() {
         <Hero />
         <RealityJourney />
         <Benefits />
+        <SessionProcess />
         <Aanbod />
         <About />
         <FAQ />
