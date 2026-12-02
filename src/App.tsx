@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Menu, X, Wind, Heart, Brain, ChevronDown, User, Users, MapPin, Clock, MessageCircle, Info, CheckCircle2, XCircle, Instagram, ChevronLeft, ChevronRight, Quote, Phone, Mail, AtSign, Sparkles } from 'lucide-react';
+import { Menu, X, Wind, Heart, Brain, ChevronDown, User, Users, MapPin, Clock, MessageCircle, Info, CheckCircle2, XCircle, Instagram, ChevronLeft, ChevronRight, Quote, Phone, Mail, AtSign } from 'lucide-react';
 import { db, auth, signInAnonymous, handleFirestoreError, OperationType } from './firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import emailjs from '@emailjs/browser';
@@ -1138,7 +1138,7 @@ const Footer = ({ onOpenLegal }: FooterProps) => {
           <p className="text-white/70 font-light max-w-sm leading-relaxed">
             Begeleiding naar diepe innerlijke rust en transformatie door de kracht van bewust ademen.
           </p>
-          <div className="mt-8">
+          <div className="mt-8 flex flex-wrap items-center gap-6">
             <a 
               href="https://www.instagram.com/martinnieuweadem/" 
               target="_blank" 
@@ -1151,6 +1151,22 @@ const Footer = ({ onOpenLegal }: FooterProps) => {
               </span>
               <span className="text-white/80 font-medium group-hover:text-white transition-colors">
                 Volg mij via Instagram
+              </span>
+            </a>
+            <a 
+              href="https://www.facebook.com/nieuweadem.nl" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="inline-flex items-center gap-3 group"
+              aria-label="Volg mij op Facebook"
+            >
+              <span className="flex items-center justify-center w-10 h-10 rounded-full bg-[#1877F2] text-white shadow-lg group-hover:scale-105 transition-transform">
+                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V7.05c0-1.05.28-1.73 1.76-1.73z" />
+                </svg>
+              </span>
+              <span className="text-white/80 font-medium group-hover:text-white transition-colors">
+                Volg mij via Facebook
               </span>
             </a>
           </div>
@@ -1431,6 +1447,22 @@ const FloatingSocials = () => {
   return (
     <div className="fixed bottom-6 lg:bottom-10 right-6 lg:right-10 z-[100] flex flex-col gap-4">
       <motion.a
+        href="https://www.facebook.com/nieuweadem.nl"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="flex items-center justify-center w-14 h-14 lg:w-16 lg:h-16 bg-white rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.15)] hover:shadow-[0_8px_40px_rgb(24,119,242,0.35)] hover:-translate-y-1 transition-all duration-300 group"
+        initial={{ scale: 0, opacity: 0, y: 20 }}
+        animate={{ scale: 1, opacity: 1, y: 0 }}
+        transition={{ delay: 1.2, duration: 0.5, type: "spring" }}
+        aria-label="Volg mij op Facebook"
+      >
+        <div className="w-9 h-9 lg:w-11 lg:h-11 rounded-[12px] bg-[#1877F2] flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+          <svg className="text-white w-6 h-6 lg:w-7 lg:h-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15.12 5.32H17V2.14A26.11 26.11 0 0 0 14.26 2c-2.72 0-4.58 1.66-4.58 4.7v2.62H6.61v3.56h3.07V22h3.68v-9.12h3.06l.46-3.56h-3.52V7.05c0-1.05.28-1.73 1.76-1.73z" />
+          </svg>
+        </div>
+      </motion.a>
+      <motion.a
         href="https://www.instagram.com/martinnieuweadem/"
         target="_blank"
         rel="noopener noreferrer"
@@ -1461,104 +1493,6 @@ const FloatingSocials = () => {
 };
 
 
-const ApologyBanner = () => {
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const isDismissed = sessionStorage.getItem('nieuweadem_apology_dismissed');
-    if (!isDismissed) {
-      const timer = setTimeout(() => setIsVisible(true), 400);
-      return () => clearTimeout(timer);
-    }
-  }, []);
-
-  const handleDismiss = () => {
-    setIsVisible(false);
-    sessionStorage.setItem('nieuweadem_apology_dismissed', 'true');
-  };
-
-  const handleContactClick = (e: React.MouseEvent) => {
-    e.preventDefault();
-    document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  return (
-    <AnimatePresence>
-      {isVisible && (
-        <motion.aside
-          initial={{ opacity: 0, y: 50, scale: 0.95 }}
-          animate={{ opacity: 1, y: 0, scale: 1 }}
-          exit={{ opacity: 0, y: 40, scale: 0.95 }}
-          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed bottom-24 sm:bottom-6 left-4 right-4 sm:left-6 sm:right-auto sm:max-w-lg md:max-w-xl z-[95]"
-          role="complementary"
-          aria-label="Mededeling tijdelijke onbereikbaarheid"
-        >
-          <div className="relative bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl border border-leaf-green/30 shadow-[0_16px_40px_rgba(0,0,0,0.12)] p-5 sm:p-6 text-text-dark">
-            {/* Sluitknop */}
-            <button
-              onClick={handleDismiss}
-              className="absolute top-4 right-4 p-2 rounded-full text-text-dark/40 hover:text-text-dark hover:bg-black/5 transition-colors cursor-pointer"
-              aria-label="Sluit mededeling"
-              title="Sluiten"
-            >
-              <X size={18} />
-            </button>
-
-            <div className="flex items-start gap-3.5 pr-8">
-              <div className="p-2.5 rounded-xl bg-leaf-green/10 text-leaf-green shrink-0 mt-0.5">
-                <Sparkles size={20} />
-              </div>
-              <div>
-                <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-leaf-green bg-leaf-green/10 px-2.5 py-0.5 rounded-full mb-1.5">
-                  Belangrijk bericht
-                </span>
-                <h3 className="text-base sm:text-lg font-bold text-text-dark leading-snug">
-                  Excuses voor de tijdelijke onbereikbaarheid
-                </h3>
-              </div>
-            </div>
-
-            <div className="mt-3.5 space-y-3 text-xs sm:text-sm text-text-dark/80 leading-relaxed">
-              <p>
-                Onlangs was mijn website door een technische storing helaas een tijdje buiten gebruik. Hierdoor zijn berichten en aanmeldingen via het contactformulier in die periode niet bij mij binnengekomen. Mocht je mij geprobeerd hebben te bereiken en geen reactie hebben ontvangen, mijn oprechte excuses voor het ongemak.
-              </p>
-
-              <div className="p-3.5 rounded-xl bg-leaf-green/5 border border-leaf-green/20">
-                <p className="font-medium text-text-dark">
-                  Om dit goed te maken, bied ik in de gehele maand november € 10,- korting op een ademsessie.
-                </p>
-                <p className="mt-1 text-text-dark/80">
-                  Voel je welkom om opnieuw contact met mij op te nemen.
-                </p>
-                <p className="mt-1.5 font-medium text-text-dark text-xs">
-                  Mvg, Martin
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-4 pt-3.5 border-t border-gray-100 flex flex-wrap items-center justify-between gap-3">
-              <a
-                href="#contact-form"
-                onClick={handleContactClick}
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-leaf-green text-white text-xs sm:text-sm font-medium rounded-full hover:bg-leaf-green/90 transition-colors shadow-sm"
-              >
-                Opnieuw contact opnemen
-              </a>
-              <button
-                onClick={handleDismiss}
-                className="text-xs text-text-dark/60 hover:text-text-dark font-medium px-3 py-2 rounded-full hover:bg-black/5 transition-colors cursor-pointer"
-              >
-                Sluiten
-              </button>
-            </div>
-          </div>
-        </motion.aside>
-      )}
-    </AnimatePresence>
-  );
-};
-
 export default function App() {
   const [legalModal, setLegalModal] = useState<'privacy' | 'voorwaarden' | null>(null);
 
@@ -1576,7 +1510,6 @@ export default function App() {
       </main>
       <Footer onOpenLegal={(type) => setLegalModal(type)} />
       <FloatingSocials />
-      <ApologyBanner />
       <LegalModal activeModal={legalModal} onClose={() => setLegalModal(null)} />
     </div>
   );
